@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Asset Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #121212;
+            color: #ffffff;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #00FF00, #1171B6, #F1E8A4, #07BE8A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 30px;
+            background: #1e1e1e;
+            border: 2px solid #333;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+        }
+
+        .tab.active {
+            border-color: var(--brand-color);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 20px var(--brand-color-alpha);
+        }
+
+        .tab[data-company="pulse-graphix"] {
+            --brand-color: #00FF00;
+            --brand-color-alpha: rgba(0, 255, 0, 0.3);
+        }
+
+        .tab[data-company="nexus-ai-academy"] {
+            --brand-color: #1171B6;
+            --brand-color-alpha: rgba(17, 113, 182, 0.3);
+        }
+
+        .tab[data-company="invest-in-congo"] {
+            --brand-color: #F1E8A4;
+            --brand-color-alpha: rgba(241, 232, 164, 0.3);
+        }
+
+        .tab[data-company="pulse-architects"] {
+            --brand-color: #07BE8A;
+            --brand-color-alpha: rgba(7, 190, 138, 0.3);
+        }
+
+        .company-section {
+            display: none;
+        }
+
+        .company-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .company-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .company-name {
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-transform: capitalize;
+        }
+
+        .asset-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .asset-card {
+            background: #1e1e1e;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid #2a2a2a;
+        }
+
+        .asset-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.1);
+            border-color: var(--brand-color);
+        }
+
+        .asset-image {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            background: #2a2a2a;
+            padding: 15px;
+        }
+
+        .asset-info {
+            padding: 20px;
+            border-top: 2px solid #2a2a2a;
+        }
+
+        .asset-name {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--brand-color);
+        }
+
+        .asset-dimensions {
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .stats {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: #1e1e1e;
+            border-radius: 12px;
+            border: 2px solid #2a2a2a;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .tabs {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .tab {
+                text-align: center;
+            }
+
+            .asset-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .company-name {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 Social Media Asset Gallery</h1>
+
+        <div class="tabs">
+            <div class="tab active" data-company="pulse-graphix" onclick="showCompany('pulse-graphix')">
+                Pulse Graphix
+            </div>
+            <div class="tab" data-company="nexus-ai-academy" onclick="showCompany('nexus-ai-academy')">
+                Nexus AI Academy
+            </div>
+            <div class="tab" data-company="invest-in-congo" onclick="showCompany('invest-in-congo')">
+                Invest in Congo
+            </div>
+            <div class="tab" data-company="pulse-architects" onclick="showCompany('pulse-architects')">
+                Pulse Architects
+            </div>
+        </div>
+
+        <!-- Pulse Graphix -->
+        <div id="pulse-graphix" class="company-section active" style="--brand-color: #00FF00">
+            <div class="company-header">
+                <h2 class="company-name" style="color: #00FF00">Pulse Graphix</h2>
+            </div>
+            <div class="asset-grid">
+                <div class="asset-card">
+                    <img src="pulse-graphix/profile-picture-v1.png" alt="Profile Picture V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Profile Picture V1</div>
+                        <div class="asset-dimensions">800 × 800 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-graphix/profile-picture-v2.png" alt="Profile Picture V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Profile Picture V2</div>
+                        <div class="asset-dimensions">800 × 800 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-graphix/banner-linkedin-v1.png" alt="LinkedIn Banner V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">LinkedIn Banner V1</div>
+                        <div class="asset-dimensions">1584 × 396 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-graphix/banner-linkedin-v2.png" alt="LinkedIn Banner V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">LinkedIn Banner V2</div>
+                        <div class="asset-dimensions">1584 × 396 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-graphix/banner-facebook-v1.png" alt="Facebook Banner V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Facebook Banner V1</div>
+                        <div class="asset-dimensions">851 × 315 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-graphix/banner-facebook-v2.png" alt="Facebook Banner V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Facebook Banner V2</div>
+                        <div class="asset-dimensions">851 × 315 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-graphix/banner-youtube-v1.png" alt="YouTube Banner V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">YouTube Banner V1</div>
+                        <div class="asset-dimensions">2560 × 1440 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-graphix/banner-youtube-v2.png" alt="YouTube Banner V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">YouTube Banner V2</div>
+                        <div class="asset-dimensions">2560 × 1440 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-graphix/post-template-v1.png" alt="Post Template V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Post Template V1</div>
+                        <div class="asset-dimensions">1080 × 1080 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-graphix/post-template-v2.png" alt="Post Template V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Post Template V2</div>
+                        <div class="asset-dimensions">1080 × 1080 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-graphix/story-template-v1.png" alt="Story Template V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Story Template V1</div>
+                        <div class="asset-dimensions">1080 × 1920 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-graphix/story-template-v2.png" alt="Story Template V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Story Template V2</div>
+                        <div class="asset-dimensions">1080 × 1920 px</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nexus AI Academy -->
+        <div id="nexus-ai-academy" class="company-section" style="--brand-color: #1171B6">
+            <div class="company-header">
+                <h2 class="company-name" style="color: #1171B6">Nexus AI Academy</h2>
+            </div>
+            <div class="asset-grid">
+                <div class="asset-card">
+                    <img src="nexus-ai-academy/profile-picture-v1.png" alt="Profile Picture V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Profile Picture V1</div>
+                        <div class="asset-dimensions">800 × 800 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="nexus-ai-academy/profile-picture-v2.png" alt="Profile Picture V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Profile Picture V2</div>
+                        <div class="asset-dimensions">800 × 800 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="nexus-ai-academy/banner-linkedin-v1.png" alt="LinkedIn Banner V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">LinkedIn Banner V1</div>
+                        <div class="asset-dimensions">1584 × 396 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="nexus-ai-academy/banner-linkedin-v2.png" alt="LinkedIn Banner V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">LinkedIn Banner V2</div>
+                        <div class="asset-dimensions">1584 × 396 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="nexus-ai-academy/banner-facebook-v1.png" alt="Facebook Banner V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Facebook Banner V1</div>
+                        <div class="asset-dimensions">851 × 315 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="nexus-ai-academy/banner-facebook-v2.png" alt="Facebook Banner V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Facebook Banner V2</div>
+                        <div class="asset-dimensions">851 × 315 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="nexus-ai-academy/banner-youtube-v1.png" alt="YouTube Banner V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">YouTube Banner V1</div>
+                        <div class="asset-dimensions">2560 × 1440 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="nexus-ai-academy/banner-youtube-v2.png" alt="YouTube Banner V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">YouTube Banner V2</div>
+                        <div class="asset-dimensions">2560 × 1440 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="nexus-ai-academy/post-template-v1.png" alt="Post Template V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Post Template V1</div>
+                        <div class="asset-dimensions">1080 × 1080 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="nexus-ai-academy/post-template-v2.png" alt="Post Template V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Post Template V2</div>
+                        <div class="asset-dimensions">1080 × 1080 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="nexus-ai-academy/story-template-v1.png" alt="Story Template V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Story Template V1</div>
+                        <div class="asset-dimensions">1080 × 1920 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="nexus-ai-academy/story-template-v2.png" alt="Story Template V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Story Template V2</div>
+                        <div class="asset-dimensions">1080 × 1920 px</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Invest in Congo -->
+        <div id="invest-in-congo" class="company-section" style="--brand-color: #F1E8A4">
+            <div class="company-header">
+                <h2 class="company-name" style="color: #F1E8A4">Invest in Congo</h2>
+            </div>
+            <div class="asset-grid">
+                <div class="asset-card">
+                    <img src="invest-in-congo/profile-picture-v1.png" alt="Profile Picture V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Profile Picture V1</div>
+                        <div class="asset-dimensions">800 × 800 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="invest-in-congo/profile-picture-v2.png" alt="Profile Picture V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Profile Picture V2</div>
+                        <div class="asset-dimensions">800 × 800 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="invest-in-congo/banner-linkedin-v1.png" alt="LinkedIn Banner V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">LinkedIn Banner V1</div>
+                        <div class="asset-dimensions">1584 × 396 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="invest-in-congo/banner-linkedin-v2.png" alt="LinkedIn Banner V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">LinkedIn Banner V2</div>
+                        <div class="asset-dimensions">1584 × 396 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="invest-in-congo/banner-facebook-v1.png" alt="Facebook Banner V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Facebook Banner V1</div>
+                        <div class="asset-dimensions">851 × 315 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="invest-in-congo/banner-facebook-v2.png" alt="Facebook Banner V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Facebook Banner V2</div>
+                        <div class="asset-dimensions">851 × 315 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="invest-in-congo/banner-youtube-v1.png" alt="YouTube Banner V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">YouTube Banner V1</div>
+                        <div class="asset-dimensions">2560 × 1440 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="invest-in-congo/banner-youtube-v2.png" alt="YouTube Banner V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">YouTube Banner V2</div>
+                        <div class="asset-dimensions">2560 × 1440 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="invest-in-congo/post-template-v1.png" alt="Post Template V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Post Template V1</div>
+                        <div class="asset-dimensions">1080 × 1080 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="invest-in-congo/post-template-v2.png" alt="Post Template V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Post Template V2</div>
+                        <div class="asset-dimensions">1080 × 1080 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="invest-in-congo/story-template-v1.png" alt="Story Template V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Story Template V1</div>
+                        <div class="asset-dimensions">1080 × 1920 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="invest-in-congo/story-template-v2.png" alt="Story Template V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Story Template V2</div>
+                        <div class="asset-dimensions">1080 × 1920 px</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pulse Architects -->
+        <div id="pulse-architects" class="company-section" style="--brand-color: #07BE8A">
+            <div class="company-header">
+                <h2 class="company-name" style="color: #07BE8A">Pulse Architects</h2>
+            </div>
+            <div class="asset-grid">
+                <div class="asset-card">
+                    <img src="pulse-architects/profile-picture-v1.png" alt="Profile Picture V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Profile Picture V1</div>
+                        <div class="asset-dimensions">800 × 800 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-architects/profile-picture-v2.png" alt="Profile Picture V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Profile Picture V2</div>
+                        <div class="asset-dimensions">800 × 800 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-architects/banner-linkedin-v1.png" alt="LinkedIn Banner V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">LinkedIn Banner V1</div>
+                        <div class="asset-dimensions">1584 × 396 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-architects/banner-linkedin-v2.png" alt="LinkedIn Banner V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">LinkedIn Banner V2</div>
+                        <div class="asset-dimensions">1584 × 396 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-architects/banner-facebook-v1.png" alt="Facebook Banner V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Facebook Banner V1</div>
+                        <div class="asset-dimensions">851 × 315 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-architects/banner-facebook-v2.png" alt="Facebook Banner V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Facebook Banner V2</div>
+                        <div class="asset-dimensions">851 × 315 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-architects/banner-youtube-v1.png" alt="YouTube Banner V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">YouTube Banner V1</div>
+                        <div class="asset-dimensions">2560 × 1440 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-architects/banner-youtube-v2.png" alt="YouTube Banner V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">YouTube Banner V2</div>
+                        <div class="asset-dimensions">2560 × 1440 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-architects/post-template-v1.png" alt="Post Template V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Post Template V1</div>
+                        <div class="asset-dimensions">1080 × 1080 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-architects/post-template-v2.png" alt="Post Template V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Post Template V2</div>
+                        <div class="asset-dimensions">1080 × 1080 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-architects/story-template-v1.png" alt="Story Template V1" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Story Template V1</div>
+                        <div class="asset-dimensions">1080 × 1920 px</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <img src="pulse-architects/story-template-v2.png" alt="Story Template V2" class="asset-image">
+                    <div class="asset-info">
+                        <div class="asset-name">Story Template V2</div>
+                        <div class="asset-dimensions">1080 × 1920 px</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <p><strong>Total Assets:</strong> 48 (4 companies × 12 assets each)</p>
+            <p style="margin-top: 10px; color: #999;">Generated by OpenClaw • Hosted on GitHub Pages</p>
+        </div>
+    </div>
+
+    <script>
+        function showCompany(companyId) {
+            // Hide all sections
+            document.querySelectorAll('.company-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(companyId).classList.add('active');
+
+            // Add active to selected tab
+            document.querySelector(`[data-company="${companyId}"]`).classList.add('active');
+        }
+    </script>
+</body>
+</html>
